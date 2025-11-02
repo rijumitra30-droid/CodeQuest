@@ -1,0 +1,262 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Added Minecraft and gaming fonts from Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Courier+Prime:wght@400;700&display=swap");
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Gaming theme: Neon colors with glow effects */
+  --background: #0a0e27;
+  --foreground: #e0e7ff;
+  --card: #1a1f3a;
+  --card-foreground: #e0e7ff;
+  --primary: #00ff88;
+  --primary-foreground: #0a0e27;
+  --accent: #ff006e;
+  --accent-foreground: #0a0e27;
+  --muted: #4a5568;
+  --muted-foreground: #cbd5e0;
+  --border: #2d3748;
+  --input: #161b33;
+  --ring: #00ff88;
+  --destructive: #ff4444;
+  --destructive-foreground: #0a0e27;
+  --radius: 0.25rem;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: #0a0e27;
+  --foreground: #e0e7ff;
+  --card: #1a1f3a;
+  --card-foreground: #e0e7ff;
+  --primary: #00ff88;
+  --primary-foreground: #0a0e27;
+  --accent: #ff006e;
+  --accent-foreground: #e0e7ff;
+  --muted: #4a5568;
+  --muted-foreground: #cbd5e0;
+  --border: #2d3748;
+  --input: #161b33;
+  --ring: #00ff88;
+  --destructive: #ff4444;
+  --destructive-foreground: #e0e7ff;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: "VT323", monospace;
+  --font-mono: "Courier Prime", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    background: #0a0e27;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  .font-gaming {
+    font-family: "Press Start 2P", cursive;
+  }
+  .font-pixel {
+    font-family: "VT323", monospace;
+  }
+
+  /* Hide v0-badge globally */
+  #v0-badge {
+    display: none !important;
+  }
+}
+
+@layer utilities {
+  /* Gaming visual effects */
+  .glow-primary {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.5), inset 0 0 20px rgba(0, 255, 136, 0.1);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(255, 0, 110, 0.5), inset 0 0 20px rgba(255, 0, 110, 0.1);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.8), 0 0 20px rgba(255, 0, 110, 0.4);
+  }
+
+  .pixel-border {
+    @apply border-2 border-primary;
+  }
+
+  /* Removed problematic @apply with hover states, using plain CSS instead */
+  .hover-lift {
+    transition: transform 200ms ease-in-out;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+
+  .transition-gaming {
+    @apply transition-all duration-200 ease-in-out;
+  }
+}
+
+@layer utilities {
+  /* Gaming animations */
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      text-shadow: 0 0 5px rgba(0, 255, 136, 0.5), 0 0 10px rgba(255, 0, 110, 0.3);
+    }
+    50% {
+      text-shadow: 0 0 15px rgba(0, 255, 136, 0.8), 0 0 25px rgba(255, 0, 110, 0.6);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes bounce-hard {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes glitch {
+    0%,
+    100% {
+      clip-path: inset(0);
+    }
+    20% {
+      clip-path: inset(0 0 65% 0);
+    }
+    40% {
+      clip-path: inset(28% 0 58% 0);
+    }
+    60% {
+      clip-path: inset(44% 0 58% 0);
+    }
+    80% {
+      clip-path: inset(27% 0 27% 0);
+    }
+  }
+
+  /* Added fade-in animation for smooth transitions */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes slide-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-bounce-hard {
+    animation: bounce-hard 0.6s ease-in-out infinite;
+  }
+
+  .animate-glitch {
+    animation: glitch 0.3s ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+
+  .animate-slide-in-up {
+    animation: slide-in-up 0.6s ease-out;
+  }
+}
